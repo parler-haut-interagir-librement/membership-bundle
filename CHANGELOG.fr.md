@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=84b2f7678dd1872692681f361b84f40f427f2ae37c7e5bc2079a04237854f7f0 -->
+<!-- phil-dev source-sha256=49f374f08acdf6e9889587b4613b882419a3b08607e382e01015506fe36df5f1 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,18 @@
 Tous les changements notables de `phil/membership-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.1.1-alpha - 2026-12-26
+
+### Modifié
+
+- Les dépendances de développement acceptent `phil/privacy-bundle` 0.7, la version mineure qu'ouvre sa branche
+  principale, ainsi que 0.6.
+
+### Sécurité
+
+- Exige `phil/commerce-subscription-bundle` 0.5.0-alpha, sa dernière version de sécurité ; les versions antérieures, qui
+  passaient un cadeau de plusieurs périodes à un palier supérieur pour le prix d'une seule, ne sont plus acceptées.
 
 ## 0.1.0-alpha - 2026-12-18
 
@@ -39,4 +51,3 @@ Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://k
 ### Modifié
 
 - Exige `phil/commerce-subscription-bundle` 0.4, la version mineure qui sort avec lui, et aucune plus ancienne.
-
