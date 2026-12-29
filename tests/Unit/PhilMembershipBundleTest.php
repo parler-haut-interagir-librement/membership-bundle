@@ -18,6 +18,7 @@ use Phil\MembershipBundle\Domain\Level\LevelCatalog;
 use Phil\MembershipBundle\Infrastructure\Commerce\AttachedOrganizations;
 use Phil\MembershipBundle\Infrastructure\Commerce\SubscriptionMemberships;
 use Phil\MembershipBundle\Infrastructure\Console\RemindRenewalsCommand;
+use Phil\MembershipBundle\Infrastructure\Doctrine\BinaryKeysListener;
 use Phil\MembershipBundle\Infrastructure\Doctrine\DoctrineMembershipRepository;
 use Phil\MembershipBundle\Infrastructure\Http\CardController;
 use Phil\MembershipBundle\Infrastructure\Privacy\MembershipPrivacy;
@@ -61,6 +62,7 @@ final class PhilMembershipBundleTest extends TestCase
 
         self::assertSame(DoctrineMembershipRepository::class, (string) $container->getAlias(MembershipRepository::class));
         self::assertTrue($container->getAlias(MembershipRepository::class)->isPublic());
+        self::assertSame(['doctrine.event_listener' => [['event' => 'loadClassMetadata']]], $container->getDefinition(BinaryKeysListener::class)->getTags());
         self::assertEquals(new Reference('doctrine.orm.entity_manager'), $container->getDefinition(DoctrineMembershipRepository::class)->getArgument(0));
         self::assertSame('family', array_key_first($this->argument($container, LevelCatalog::class, 0)));
 
@@ -79,7 +81,7 @@ final class PhilMembershipBundleTest extends TestCase
         self::assertFalse($container->hasDefinition(MembershipPrivacy::class));
         self::assertEquals([new Reference(Standing::class), new Reference('clock')], $container->getDefinition(CardController::class)->getArguments());
         self::assertEquals([new Reference(Memberships::class), new Reference(LevelCatalog::class)], $container->getDefinition(SubscriptionMemberships::class)->getArguments());
-        self::assertEquals([new Reference(RenewalReminders::class), new Reference('clock')], $container->getDefinition(RemindRenewalsCommand::class)->getArguments());
+        self::assertEquals([new Reference(RenewalReminders::class), new Reference('clock'), new Reference('doctrine.orm.entity_manager')], $container->getDefinition(RemindRenewalsCommand::class)->getArguments());
     }
 
     public function testALevelsDefaults(): void

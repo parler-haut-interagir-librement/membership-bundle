@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=49f374f08acdf6e9889587b4613b882419a3b08607e382e01015506fe36df5f1 -->
+<!-- phil-dev source-sha256=46ec167bd1c7cdb002a13c6d48972d219105618a06935e8b5d098128031725e9 -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,39 @@
 Tous les changements notables de `phil/membership-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.0-alpha - 2026-12-29
+
+**À la mise à niveau** : sur MySQL et MariaDB, exécutez la migration que le prochain `doctrine:migrations:diff` écrit,
+qui amène les clés à `utf8mb4_bin` et garde chaque ligne. Voir [Mise à niveau depuis
+0.1](doc/fr/installation.md#mise-à-niveau-depuis-01). Sur PostgreSQL, il n'y a rien à exécuter.
+
+### Modifié
+
+- `doctrine/dbal` passe des dépendances de développement aux dépendances : l'écouteur des clés lit ses plateformes.
+  L'ORM l'installe déjà.
+- Accepte `phil/ddd-bundle` 0.6, la version mineure qu'ouvre sa branche principale, ainsi que 0.5.
+
+### Sécurité
+
+- Sur MySQL et MariaDB, `ann` n'est plus en règle grâce à l'adhésion d'`Ann`, que son export ne donne plus, et un
+  renouvellement ou une annulation pour la commande `a-1` ne touche plus les adhésions de la commande `A-1` : ces
+  colonnes ne fixaient aucune collation, si bien qu'elles ignoraient la casse et les accents. `BinaryKeysListener` leur
+  donne `utf8mb4_bin`.
+- Les adhésions d'un membre ou d'une source ne sont jamais trouvées sous un identifiant qui ne diffère que par des
+  espaces finales, que `utf8mb4_bin` ignore : rattacher le second de deux tels membres à une adhésion lève la
+  `UniqueConstraintViolationException` de Doctrine.
+- Demande `phil/commerce-subscription-bundle` 0.6, et n'accepte plus les versions antérieures, où, sur MySQL et
+  MariaDB, l'abonnement de `Ann` était trouvé pour `ann`. Exécutez sa migration sur MySQL et MariaDB.
+
+### Corrigé
+
+- `phil:membership:remind-renewals` retient qui a eu son rappel. Rien ne l'écrivait, si bien que les mêmes membres étaient
+  prévenus de nouveau à chaque passage, et que ceux au-delà de `reminders.batch` ne l'étaient jamais. Quand un écouteur
+  échoue, les membres prévenus avant lui sont retenus, et celui sur lequel il a échoué est prévenu au passage suivant.
+- La commande dit « 1 renewal reminder dispatched. », au singulier.
+- `Memberships::releaseUse()` appelé deux fois pour le même usage avant que l'application écrive le rend une seule
+  fois : les usages comptés dans les `uses` du niveau descendaient d'un de trop.
 
 ## 0.1.1-alpha - 2026-12-26
 
