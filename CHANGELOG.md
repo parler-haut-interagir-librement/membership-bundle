@@ -6,6 +6,17 @@ All notable changes to `phil/membership-bundle` will be documented in this file.
 
 Updates should follow the [Keep a CHANGELOG](https://keepachangelog.com/) principles.
 
+## 0.2.1-alpha - 2027-01-01
+
+### Changed
+
+- Accepts `phil/ddd-bundle` 0.7, the minor version its main branch opens, as well as 0.5 and 0.6.
+
+### Fixed
+
+- `Memberships::recordUse()` refuses a use or a beneficiary named by more than 255 characters, before anything is
+  counted. The database refused the row, or MySQL cut it outside its strict mode.
+
 ## 0.2.0-alpha - 2026-12-29
 
 **When upgrading**: on MySQL and MariaDB, run the migration that the next `doctrine:migrations:diff` writes, which

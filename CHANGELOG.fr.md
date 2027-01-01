@@ -1,4 +1,4 @@
-<!-- phil-dev source-sha256=46ec167bd1c7cdb002a13c6d48972d219105618a06935e8b5d098128031725e9 -->
+<!-- phil-dev source-sha256=8226c2aa13dfe69f9fea536ec77997f74e3fbad04a644ecf0df8cd0cdc2fb63e -->
 # Journal des modifications
 
 [English](CHANGELOG.md)
@@ -6,6 +6,17 @@
 Tous les changements notables de `phil/membership-bundle` seront consignés dans ce fichier.
 
 Les mises à jour devraient suivre les principes de [Keep a CHANGELOG](https://keepachangelog.com/).
+
+## 0.2.1-alpha - 2027-01-01
+
+### Modifié
+
+- Accepte `phil/ddd-bundle` 0.7, la version mineure qu'ouvre sa branche principale, ainsi que 0.5 et 0.6.
+
+### Corrigé
+
+- `Memberships::recordUse()` refuse une utilisation ou un bénéficiaire nommé par plus de 255 caractères, avant de
+  compter quoi que ce soit. La base refusait la ligne, ou MySQL la coupait hors de son mode strict.
 
 ## 0.2.0-alpha - 2026-12-29
 
